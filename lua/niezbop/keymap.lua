@@ -35,3 +35,8 @@ vim.keymap.set("n", "<leader>Y", [["+Y]], { desc = "[Y]ank highlighted line in c
 -- Colorizer
 vim.keymap.set("n", "<leader>ca", vim.cmd.ColorizerAttachToBuffer, { desc = "[C]olorizer: [A]ttach to buffer" })
 vim.keymap.set("n", "<leader>cd", vim.cmd.ColorizerDetachFromBuffer, { desc = "[C]olorizer: [D]etach from buffer" })
+
+-- TMUX session switcher (replicates Zsh <C-f> behavior)
+vim.keymap.set({ "n", "v", "t" }, "<C-f>", function()
+  vim.fn.system("tmux display-popup -E tmux-sessionizer")
+end, { desc = "TMUX session switcher" })
